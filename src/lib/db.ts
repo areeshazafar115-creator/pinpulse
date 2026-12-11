@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-
+import os from "node:os";
 interface SqlStatement {
   run: (...params: unknown[]) => { changes: number; lastInsertRowid: number | bigint };
   get: (...params: unknown[]) => Record<string, unknown> | undefined;
@@ -94,10 +94,9 @@ function initSchema(db: SqlDatabase) {
 export function getDb(): SqlDatabase {
   if (dbInstance) return dbInstance;
 
-  const dataDir = path.join(process.cwd(), ".data");
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true });
-  }
+ const dataDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), "pinpulse-data")
+  : path.join(process.cwd(), ".data");
 
   const dbPath = path.join(dataDir, "pinpulse.sqlite");
   dbInstance = new DatabaseSync(dbPath);
