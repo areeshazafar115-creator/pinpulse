@@ -36,11 +36,6 @@ const NAV_ITEMS: {
   { id: "overview", label: "Suite Overview", icon: LayoutDashboard },
   { id: "pinterest-niche", label: "Pin Niche & Trends", badge: "Core", icon: Compass },
   { id: "keywords", label: "Keyword Explorer", icon: Search },
-  { id: "onpage-audit", label: "On-Page & Rich Pin", icon: FileSearch },
-  { id: "serp-gap", label: "SERP & Competitor Gap", icon: Swords },
-  { id: "site-crawler", label: "Technical Site Crawler", icon: Globe },
-  { id: "muse-ai", label: "Muse AI Studio", badge: "AI", icon: Sparkles },
-  { id: "saved", label: "Saved Reports", icon: BookmarkCheck },
 ];
 
 export default function Sidebar({

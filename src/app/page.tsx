@@ -7,11 +7,7 @@ import Sidebar from "@/components/Sidebar";
 import DashboardOverview from "@/components/DashboardOverview";
 import PinterestNicheTool from "@/components/PinterestNicheTool";
 import KeywordExplorerTool from "@/components/KeywordExplorerTool";
-import OnPageAuditTool from "@/components/OnPageAuditTool";
-import SerpGapTool from "@/components/SerpGapTool";
-import SiteCrawlerTool from "@/components/SiteCrawlerTool";
 import MuseAiStudioTool from "@/components/MuseAiStudioTool";
-import SavedWorkspaceView, { type SavedItemRecord } from "@/components/SavedWorkspaceView";
 import PricingAndSettingsModal from "@/components/PricingAndSettingsModal";
 import type { SessionInfo, ToolId, UsageInfo } from "@/lib/types";
 
@@ -25,7 +21,6 @@ export default function HomePage() {
 
   const [session, setSession] = useState<SessionInfo | null>(null);
   const [usage, setUsage] = useState<UsageInfo | null>(null);
-  const [savedItems, setSavedItems] = useState<SavedItemRecord[]>([]);
   const [recentRuns, setRecentRuns] = useState<
     Array<{ id: string; tool: string; query: string; created_at: string }>
   >([]);
@@ -33,7 +28,6 @@ export default function HomePage() {
   // Cross-tool handoff state
   const [museTopic, setMuseTopic] = useState<string>("");
   const [museKeywords, setMuseKeywords] = useState<string[]>([]);
-  const [serpQuery, setSerpQuery] = useState<string>("");
 
   const [modalMode, setModalMode] = useState<"settings" | "auth" | null>(null);
 
@@ -75,7 +69,6 @@ export default function HomePage() {
       const projRes = await fetch("/api/projects");
       if (projRes.ok) {
         const projData = await projRes.json();
-        setSavedItems(projData.saved ?? []);
         setRecentRuns(projData.recentRuns ?? []);
       }
     } catch {
@@ -113,7 +106,6 @@ export default function HomePage() {
     await fetch("/api/auth/logout", { method: "POST" });
     setSession(null);
     setUsage(null);
-    setSavedItems([]);
     setRecentRuns([]);
     setShowSaveLoginPrompt(false);
   }
@@ -122,16 +114,6 @@ export default function HomePage() {
     setMuseTopic(topic);
     setMuseKeywords(keywords);
     setActiveTool("muse-ai");
-  }
-
-  function handleSendToSerp(query: string) {
-    setSerpQuery(query);
-    setActiveTool("serp-gap");
-  }
-
-  async function handleDeleteSaved(id: string) {
-    await fetch(`/api/projects?id=${encodeURIComponent(id)}`, { method: "DELETE" });
-    refreshWorkspace();
   }
 
   function selectTool(id: ToolId) {
@@ -215,11 +197,7 @@ export default function HomePage() {
               {activeTool === "overview" && "Dashboard Overview"}
               {activeTool === "pinterest-niche" && "Pinterest Niche & Seasonality Researcher"}
               {activeTool === "keywords" && "Pinterest & Google Keyword Explorer"}
-              {activeTool === "onpage-audit" && "On-Page SEO & Rich-Pin Auditor"}
-              {activeTool === "serp-gap" && "SERP & Competitor Gap Analyzer"}
-              {activeTool === "site-crawler" && "Technical Site & Broken Link Crawler"}
               {activeTool === "muse-ai" && "Muse AI Growth Studio"}
-              {activeTool === "saved" && "Saved Reports"}
             </div>
           </div>
 
@@ -247,26 +225,14 @@ export default function HomePage() {
             <PinterestNicheTool onSendToMuse={handleSendToMuse} onAfterRun={refreshWorkspace} />
           )}
           {activeTool === "keywords" && (
-            <KeywordExplorerTool
-              onSendToMuse={handleSendToMuse}
-              onSendToSerp={handleSendToSerp}
-              onAfterRun={refreshWorkspace}
-            />
+            <KeywordExplorerTool onSendToMuse={handleSendToMuse} onAfterRun={refreshWorkspace} />
           )}
-          {activeTool === "onpage-audit" && <OnPageAuditTool onAfterRun={refreshWorkspace} />}
-          {activeTool === "serp-gap" && (
-            <SerpGapTool initialQuery={serpQuery} onAfterRun={refreshWorkspace} />
-          )}
-          {activeTool === "site-crawler" && <SiteCrawlerTool onAfterRun={refreshWorkspace} />}
           {activeTool === "muse-ai" && (
             <MuseAiStudioTool
               initialTopic={museTopic}
               initialKeywords={museKeywords}
               onAfterRun={refreshWorkspace}
             />
-          )}
-          {activeTool === "saved" && (
-            <SavedWorkspaceView items={savedItems} onDelete={handleDeleteSaved} />
           )}
         </main>
       </div>

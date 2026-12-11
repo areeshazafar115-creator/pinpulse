@@ -134,7 +134,7 @@ export default function PricingAndSettingsModal({
                 Optional AI &amp; SERP API Keys (AES-256-GCM Encrypted)
               </h3>
               <p className="text-slate-500">
-                All 6 tools work live out of the box without keys. Add keys below to unlock LLM mode for Muse AI or Serper.dev Top-10 SERPs.
+                All 3 tools work live out of the box without keys. Add keys below to unlock LLM mode for Muse AI or Serper.dev Top-10 SERPs.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">

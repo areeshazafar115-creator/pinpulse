@@ -16,6 +16,19 @@ export interface UsageInfo {
   effectivePlan: "free" | "pro" | "agency";
   launchFreeMode: boolean;
 }
+export interface KeyStatus {
+  configured: boolean;
+  hint: string;
+}
+
+export interface KeyStatusMap {
+  gemini: KeyStatus;
+  openai: KeyStatus;
+  anthropic: KeyStatus;
+  serper: KeyStatus;
+  customAiBaseUrl?: string;
+  customAiModel?: string;
+}
 
 export function downloadCsv(filename: string, headers: string[], rows: (string | number)[][]) {
   const escape = (val: string | number) => {

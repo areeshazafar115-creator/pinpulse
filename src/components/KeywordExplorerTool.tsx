@@ -7,7 +7,7 @@ import { downloadCsv } from "@/lib/types";
 
 interface KeywordExplorerToolProps {
   onSendToMuse: (topic: string, keywords: string[]) => void;
-  onSendToSerp: (query: string) => void;
+  onSendToSerp?: (query: string) => void;
   onAfterRun: () => void;
 }
 
@@ -308,7 +308,7 @@ export default function KeywordExplorerTool({
                       <td className="py-2.5 px-3 text-slate-500">{row.sources.join(", ")}</td>
                       <td className="py-2.5 pl-3 text-right">
                         <button
-                          onClick={() => onSendToSerp(row.keyword)}
+                          onClick={() => onSendToSerp?.(row.keyword)}
                           className="inline-flex items-center gap-1 px-2 py-1 rounded bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 font-medium"
                           title="Inspect SERP Competitors"
                         >
