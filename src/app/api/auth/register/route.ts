@@ -71,7 +71,9 @@ export async function POST(req: NextRequest) {
         isGuest: false,
       },
     });
-  } catch {
-    return NextResponse.json({ error: "Registration failed." }, { status: 500 });
+   } catch (err) {
+    console.error("Register error:", err);
+    const message = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ error: `Registration failed: ${message}` }, { status: 500 });
   }
 }
