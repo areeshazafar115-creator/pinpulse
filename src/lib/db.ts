@@ -22,7 +22,6 @@ let dbInstance: SqlDatabase | null = null;
 
 function initSchema(db: SqlDatabase) {
   db.exec(`
-    PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
 
     CREATE TABLE IF NOT EXISTS users (
@@ -94,9 +93,13 @@ function initSchema(db: SqlDatabase) {
 export function getDb(): SqlDatabase {
   if (dbInstance) return dbInstance;
 
- const dataDir = process.env.VERCEL
-  ? path.join(os.tmpdir(), "pinpulse-data")
-  : path.join(process.cwd(), ".data");
+  const dataDir = process.env.VERCEL
+    ? path.join(os.tmpdir(), "pinpulse-data")
+    : path.join(process.cwd(), ".data");
+
+  if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true });
+  }
 
   const dbPath = path.join(dataDir, "pinpulse.sqlite");
   dbInstance = new DatabaseSync(dbPath);
