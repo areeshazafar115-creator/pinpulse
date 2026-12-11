@@ -77,21 +77,20 @@ export default function AuthGate({ launchFreeMode, onAuthenticated }: AuthGatePr
             </div>
           )}
           <h1 className="font-display text-3xl lg:text-4xl font-extrabold text-white leading-tight tracking-tight">
-            Six Authentic SEO &amp; Pinterest Tools in One Workspace.
+            Three Powerful SEO &amp; Pinterest Tools in One Workspace.
           </h1>
           <p className="text-slate-300 text-sm lg:text-base mt-3 leading-relaxed">
-            Discover untapped Pinterest niches, mine dual-platform keywords, audit Rich Pins,
-            benchmark SERP gaps, crawl sites, and craft high-CTR campaigns with Muse AI.
+            Discover untapped Pinterest niches, mine Pinterest and Google keywords, and craft
+            high-CTR campaigns with Muse AI.
           </p>
 
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
             {[
-              "Pinterest Niche & Seasonality",
-              "Google + Bing Keyword Explorer",
-              "On-Page & Rich-Pin Auditor",
-              "SERP & Competitor Gap",
-              "Technical Site & Link Crawler",
-              "Muse AI Growth Studio",
+              
+  "Pinterest Niche & Seasonality",
+  "Pinterest & Google Keyword Explorer",
+  "Muse AI Growth Studio",
+
             ].map((feat) => (
               <div key={feat} className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
